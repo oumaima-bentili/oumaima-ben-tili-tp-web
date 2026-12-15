@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <path d="M0 0h320v220H0z" fill="#1d4e9e"/>
+  <circle cx="160" cy="118" r="94" fill="#fff"/>
+  <circle cx="160" cy="118" r="78" fill="#e9b04a"/>
+  <circle cx="160" cy="118" r="66" fill="none" stroke="#f6cf7e" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 13"/>
+  <circle cx="160" cy="118" r="50" fill="none" stroke="#c98a2b" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 15"/>
+  <!-- légumes -->
+  <path d="M104 94l34-18 8 12-34 18zM184 156l34-12 5 13-34 12z" fill="#ea6a1f"/>
+  <path d="M180 72l28 6-4 20-28-6z" fill="#f39a2d"/>
+  <path d="M106 142l26 6-4 18-24-8z" fill="#f39a2d"/>
+  <!-- poisson -->
+  <path d="M104 122q52-38 100-2l20-16v36l-20-16q-48 34-100-2z" fill="#7fa3bd"/>
+  <path d="M116 122q42-24 80-2" fill="none" stroke="#c9dce8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="122" cy="119" r="4" fill="#12305f"/>
+  <path d="M136 112q8 10 0 20" fill="none" stroke="#4d738f" stroke-width="3"/>
+  <!-- pois chiches -->
+  <g fill="#fbe3a8">
+    <circle cx="152" cy="72" r="6"/><circle cx="166" cy="80" r="6"/><circle cx="150" cy="160" r="6"/><circle cx="164" cy="168" r="6"/><circle cx="172" cy="156" r="6"/><circle cx="218" cy="92" r="6"/>
+  </g>
+</svg>

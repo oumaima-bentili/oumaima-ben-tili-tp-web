@@ -1,0 +1,166 @@
+/* Page d'accueil : chaque projet garde sa propre couleur */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Lucida Grande", sans-serif;
+  line-height: 1.5;
+  color: #1f2430;
+  background-color: #ffffff;
+}
+
+header {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 1.25rem 0;
+  color: #ffffff;
+  background-color: #5b2a86;
+}
+
+/* Les barres du graphique sont posées sur le bas du bandeau */
+header img {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+}
+
+/* 68rem de contenu + 2 × 1.25rem de marge intérieure */
+main,
+footer {
+  max-width: 70.5rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  line-height: 1.05;
+}
+
+header p {
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+}
+
+main {
+  padding: 2.5rem 1.25rem;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+}
+
+/* ---------- Liste des projets ---------- */
+.liste-projets {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Image à gauche sur deux lignes, titre et description à droite */
+.projet {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  align-content: center;
+  column-gap: 1.25rem;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  text-decoration: none;
+  color: #1f2430;
+  transition: transform 0.2s ease;
+}
+
+.projet:hover {
+  transform: translateY(-4px);
+}
+
+.projet img {
+  grid-row: 1 / 3;
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+}
+
+.projet-titre {
+  align-self: end;
+  font-size: 1.3rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.projet:hover .projet-titre,
+.projet:focus-visible .projet-titre {
+  text-decoration: underline;
+}
+
+.projet:focus-visible {
+  outline: 4px solid #1f2430;
+  outline-offset: 3px;
+}
+
+.projet-cv {
+  background-color: #ffd35c;
+}
+
+.projet-restaurant {
+  color: #ffffff;
+  background-color: #1d4e9e;
+}
+
+.projet-todo {
+  background-color: #a9d8c4;
+}
+
+.projet-convertisseur {
+  background-color: #ffc629;
+}
+
+.projet-jeu {
+  background-color: #ff8fb1;
+}
+
+footer {
+  padding: 0 1.25rem 2.5rem;
+}
+
+/* ---------- Tablette et ordinateur : deux colonnes ---------- */
+@media (min-width: 48rem) {
+  /* max() garde le bandeau aligné avec le contenu centré de 68rem */
+  header {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    padding: 3rem max(1.25rem, (100% - 68rem) / 2) 0;
+  }
+
+  header img {
+    justify-self: end;
+  }
+
+  .entete-texte {
+    align-self: center;
+    padding-bottom: 2rem;
+  }
+
+  .liste-projets {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Le premier projet occupe toute la largeur */
+  .liste-projets li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projet {
+    transition: none;
+  }
+}

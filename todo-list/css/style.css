@@ -1,0 +1,213 @@
+:root {
+  --fond: #cfe6dc;
+  --feuille: #ffffff;
+  --encre: #17362c;
+  --vert: #1d6b50;
+  --doux: #4f6a60;
+  --ligne: #c4d3cc;
+  --erreur: #a8281c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  color: var(--encre);
+  background-color: var(--fond);
+}
+
+/* Titre et compteur sur la même ligne */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+header img {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+header p {
+  margin: 0 0 0 auto; /* pousse le compteur à droite */
+  font-size: 1.1rem;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+main {
+  margin: 1.5rem 0;
+  padding: 1.5rem 1.25rem;
+  background-color: var(--feuille);
+  border-top: 0.6rem solid var(--vert);
+  border-radius: 0 0 1rem 1rem;
+}
+
+a {
+  color: var(--encre);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+/* ---------- Ajout d'une tâche ---------- */
+.ajout {
+  margin-bottom: 2rem;
+}
+
+.ajout label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+}
+
+.ajout-ligne {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ajout input,
+.champ-modification {
+  flex: 1;
+  min-width: 0; /* permet au champ de rétrécir sur petit écran */
+  padding: 0.7rem;
+  border: 2px solid var(--vert);
+  border-radius: 0.5rem;
+  color: inherit;
+  background-color: #ffffff;
+}
+
+.ajout button {
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--vert);
+}
+
+.erreur {
+  margin: 0.5rem 0 0;
+  color: var(--erreur);
+}
+
+.erreur:empty,
+.liste-vide:empty {
+  display: none;
+}
+
+/* ---------- Filtres ---------- */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.filtres button {
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--doux);
+  background-color: transparent;
+}
+
+.filtres button[aria-pressed="true"] {
+  border-bottom-color: var(--vert);
+  font-weight: bold;
+  color: var(--encre);
+}
+
+/* ---------- Liste ---------- */
+.liste-taches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tache {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--ligne);
+}
+
+.tache label {
+  display: flex;
+  flex: 1 1 100%; /* mobile : le texte seul, les boutons en dessous */
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere; /* coupe les mots trop longs */
+  cursor: pointer;
+}
+
+.tache input[type="checkbox"] {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--vert);
+}
+
+.tache.terminee label {
+  text-decoration: line-through;
+  color: var(--doux);
+}
+
+.tache button {
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  text-decoration: underline;
+  color: var(--vert);
+  background-color: transparent;
+}
+
+.tache .supprimer {
+  color: var(--erreur);
+}
+
+.liste-vide {
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid var(--ligne);
+  color: var(--doux);
+}
+
+@media (min-width: 40rem) {
+  main {
+    padding: 2rem;
+  }
+
+  /* Grand écran : texte et boutons sur la même ligne */
+  .tache label {
+    flex-basis: 12rem;
+  }
+}

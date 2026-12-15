@@ -1,0 +1,198 @@
+/* Deux camps face à face : rose pour le joueur, turquoise pour l'ordinateur */
+:root {
+  --fond: #ffffff;
+  --encre: #2b1538;
+  --joueur: #ff8fb1;
+  --ordinateur: #5fd3cf;
+  --doux: #5f4b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--encre);
+  background-color: var(--fond);
+}
+
+header {
+  padding: 1.5rem 1rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 7vw, 3.2rem);
+  line-height: 1.1;
+}
+
+header p {
+  margin: 0.4rem 0 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--encre);
+  outline-offset: 3px;
+}
+
+/* ---------- Arène : deux colonnes, même sur mobile ---------- */
+.arene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.camp {
+  padding: 1rem;
+}
+
+.camp-joueur {
+  background-color: var(--joueur);
+}
+
+.camp-ordinateur {
+  background-color: var(--ordinateur);
+}
+
+.camp h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.score {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: bold;
+  line-height: 1.1;
+}
+
+.coup {
+  width: min(70%, 11rem);
+  height: auto;
+}
+
+/* Classe ajoutée par JavaScript à chaque manche */
+.coup.anime {
+  animation: entree 0.4s ease-out;
+}
+
+@keyframes entree {
+  from {
+    transform: translateY(-2rem) rotate(-20deg);
+  }
+  60% {
+    transform: translateY(0.4rem) rotate(6deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Message et boutons ---------- */
+.message {
+  min-height: 3.2rem; /* évite que la page bouge quand le texte change */
+  margin: 1rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.choix {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+}
+
+.choix button {
+  flex: 1;
+  max-width: 10rem;
+  padding: 0.75rem;
+  border: 3px solid var(--encre);
+  border-radius: 1.25rem;
+  font-weight: bold;
+  background-color: #ffffff;
+  transition: transform 0.15s;
+}
+
+.choix button:hover:enabled {
+  transform: translateY(-0.3rem);
+  background-color: #fff3c9;
+}
+
+.choix button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.choix img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rejouer {
+  margin: 1.5rem 1rem;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 2rem;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: var(--encre);
+}
+
+/* ---------- Historique ---------- */
+.historique {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: left;
+}
+
+.historique h2 {
+  font-size: 1.2rem;
+}
+
+.historique li {
+  padding: 0.3rem 0;
+}
+
+.historique p {
+  color: var(--doux);
+}
+
+footer {
+  padding: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .camp {
+    padding: 2rem;
+  }
+
+  .score {
+    font-size: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coup.anime {
+    animation: none;
+  }
+
+  .choix button {
+    transition: none;
+  }
+}

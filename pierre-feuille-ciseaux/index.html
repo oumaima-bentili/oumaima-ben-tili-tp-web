@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jeu Pierre-Feuille-Ciseaux contre l'ordinateur.">
+  <title>Pierre-Feuille-Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Pierre, feuille, ciseaux</h1>
+    <p>Le premier à 5 points gagne la partie.</p>
+  </header>
+
+  <main>
+    <section class="arene" aria-label="Manche en cours">
+      <div class="camp camp-joueur">
+        <h2>Vous</h2>
+        <p id="score-joueur" class="score">0</p>
+        <img id="image-joueur" class="coup" src="images/attente.svg" alt="Pas encore de choix" width="160" height="160">
+      </div>
+      <div class="camp camp-ordinateur">
+        <h2>Ordinateur</h2>
+        <p id="score-ordinateur" class="score">0</p>
+        <img id="image-ordinateur" class="coup" src="images/attente.svg" alt="Pas encore de choix" width="160" height="160">
+      </div>
+    </section>
+
+    <p id="message" class="message" role="status">Choisissez votre coup.</p>
+
+    <section class="choix" aria-label="Votre coup">
+      <button type="button" data-coup="pierre"><img src="images/pierre.svg" alt="" width="160" height="160">Pierre</button>
+      <button type="button" data-coup="feuille"><img src="images/feuille.svg" alt="" width="160" height="160">Feuille</button>
+      <button type="button" data-coup="ciseaux"><img src="images/ciseaux.svg" alt="" width="160" height="160">Ciseaux</button>
+    </section>
+
+    <button type="button" id="bouton-rejouer" class="rejouer">Rejouer / Réinitialiser</button>
+
+    <section class="historique">
+      <h2>Historique des manches</h2>
+      <ol id="historique"></ol>
+      <p id="historique-vide">Les manches jouées s'afficheront ici.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Retour à mes projets</a></p>
+  </footer>
+</body>
+</html>

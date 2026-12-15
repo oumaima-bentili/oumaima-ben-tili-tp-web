@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Le Citronnier Bleu, restaurant imaginaire de cuisine tunisienne.">
+  <title>Le Citronnier Bleu – Restaurant tunisien</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="barre">
+    <a class="logo" href="#accueil">Le Citronnier Bleu</a>
+    <!-- Bouton hamburger : visible seulement sur mobile -->
+    <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <span class="trait"></span>
+      <span class="trait"></span>
+      <span class="trait"></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#a-propos">À propos</a></li>
+        <li><a href="#reservation">Réserver</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="accueil">
+      <div class="accueil-texte">
+        <h1>Poussez la porte bleue, le couscous est prêt.</h1>
+        <p>Cuisine tunisienne du marché, servie midi et soir sous le citronnier du patio.</p>
+        <a class="bouton" href="#reservation">Réserver une table</a>
+      </div>
+      <img src="images/porte.svg" alt="Porte bleue cloutée et arrondie dans un mur blanc, à côté d'un citronnier" width="400" height="460">
+    </section>
+
+    <section id="carte" class="carte">
+      <h2>La carte</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <img src="images/brik.svg" alt="Brik dorée pliée en triangle avec un quartier de citron" width="320" height="220">
+          <h3>Brik à l'œuf</h3>
+          <p>Feuille croustillante, œuf coulant, thon, câpres et persil.</p>
+          <p class="prix">6 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/mechouia.svg" alt="Salade de poivrons et tomates grillés avec œuf et olives" width="320" height="220">
+          <h3>Salade mechouia</h3>
+          <p>Poivrons et tomates grillés, ail, huile d'olive et œuf dur.</p>
+          <p class="prix">9 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/couscous.svg" alt="Couscous garni de poisson, de carottes et de pois chiches" width="320" height="220">
+          <h3>Couscous au poisson</h3>
+          <p>Poisson du jour, semoule fine, potiron, carottes et pois chiches.</p>
+          <p class="prix">28 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/ojja.svg" alt="Poêlon d'ojja avec deux œufs et des merguez" width="320" height="220">
+          <h3>Ojja merguez</h3>
+          <p>Sauce tomate à la harissa, merguez et œufs cuits dans le poêlon.</p>
+          <p class="prix">18 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/lablabi.svg" alt="Bol de lablabi aux pois chiches et à la harissa" width="320" height="220">
+          <h3>Lablabi</h3>
+          <p>Pois chiches au cumin, pain rassis, œuf mollet et harissa.</p>
+          <p class="prix">8 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/bambalouni.svg" alt="Deux beignets bambalouni saupoudrés de sucre" width="320" height="220">
+          <h3>Bambalouni</h3>
+          <p>Beignets frits à la commande, sucre et fleur d'oranger.</p>
+          <p class="prix">5 DT</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="a-propos" class="a-propos">
+      <h2>À propos</h2>
+      <p>Le Citronnier Bleu est une maison de famille devenue restaurant. On y cuisine des recettes simples, transmises de table en table.</p>
+      <p>La carte est courte et suit le marché : quand le poisson manque le matin, le couscous change l'après-midi.</p>
+    </section>
+
+    <section id="reservation" class="reservation">
+      <h2>Réserver une table</h2>
+      <form id="formulaire-reservation" novalidate>
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom">
+          <p class="erreur" id="erreur-nom"></p>
+        </div>
+        <div class="champ">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" aria-describedby="erreur-date">
+          <p class="erreur" id="erreur-date"></p>
+        </div>
+        <div class="champ">
+          <label for="personnes">Nombre de personnes (1 à 12)</label>
+          <input type="number" id="personnes" name="personnes" min="1" max="12" aria-describedby="erreur-personnes">
+          <p class="erreur" id="erreur-personnes"></p>
+        </div>
+        <button type="submit" class="bouton">Réserver</button>
+        <p id="confirmation" class="confirmation" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <section>
+      <h2>Horaires</h2>
+      <p>Du mardi au dimanche</p>
+      <p>12 h – 15 h et 19 h – 23 h</p>
+      <p>Fermé le lundi</p>
+    </section>
+    <section>
+      <h2>Coordonnées</h2>
+      <!-- Adresse et contacts fictifs : le restaurant est imaginaire -->
+      <address>
+        1, rue du Citronnier (adresse fictive)<br>
+        Téléphone : 00 000 000<br>
+        contact@citronnier-bleu.example
+      </address>
+    </section>
+    <p><a href="../index.html">Retour à mes projets</a></p>
+  </footer>
+</body>
+</html>

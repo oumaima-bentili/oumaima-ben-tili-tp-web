@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Application de gestion de tâches en JavaScript.">
+  <title>Ma To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="../images/todo.svg" alt="" width="160" height="160">
+    <h1>À faire</h1>
+    <p id="compteur" role="status"></p>
+  </header>
+
+  <main>
+    <!-- Dans un formulaire, la touche Entrée déclenche aussi l'envoi -->
+    <form id="formulaire-tache" class="ajout" novalidate>
+      <label for="nouvelle-tache">Nouvelle tâche</label>
+      <div class="ajout-ligne">
+        <input type="text" id="nouvelle-tache" maxlength="120" autocomplete="off" aria-describedby="erreur-tache">
+        <button type="submit">Ajouter</button>
+      </div>
+      <p id="erreur-tache" class="erreur" role="alert"></p>
+    </form>
+
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste">Mes tâches</h2>
+      <div class="filtres" role="group" aria-label="Filtrer les tâches">
+        <button type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+        <button type="button" data-filtre="actives" aria-pressed="false">Actives</button>
+        <button type="button" data-filtre="terminees" aria-pressed="false">Terminées</button>
+      </div>
+      <!-- Les <li> sont créés par JavaScript -->
+      <ul id="liste-taches" class="liste-taches"></ul>
+      <p id="liste-vide" class="liste-vide"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Retour à mes projets</a></p>
+  </footer>
+</body>
+</html>

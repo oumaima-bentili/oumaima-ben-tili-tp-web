@@ -1,0 +1,297 @@
+/* ---------- Couleurs : thème clair (par défaut) ---------- */
+:root {
+  --fond: #ffffff;
+  --texte: #1f2430;
+  --texte-doux: #525a6b;
+  --bandeau: #ffffff;
+  --bandeau-texte: #1f2430;
+  --accent: #5b2a86;
+  --accent-texte: #ffffff;
+  --ligne: #d5d2de;
+  --erreur: #b3261e;
+  --succes: #1c6b3c;
+}
+
+/* ---------- Thème sombre : activé par JavaScript (data-theme) ---------- */
+:root[data-theme="sombre"] {
+  --fond: #211a2c;
+  --texte: #f1edf7;
+  --texte-doux: #bdb3cc;
+  --bandeau: #211a2c;
+  --bandeau-texte: #f9f3ff;
+  --accent: #ffd35c;
+  --accent-texte: #211a2c;
+  --ligne: #4b3f5e;
+  --erreur: #ffa9a1;
+  --succes: #8fdcae;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Lucida Grande", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.3rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--accent-texte);
+  background-color: var(--accent);
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  padding: 1rem 1.25rem 0;
+  border-bottom: 1px solid var(--ligne);
+  color: var(--bandeau-texte);
+  background-color: var(--bandeau);
+}
+
+.navigation,
+.presentation {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+/* 64rem de contenu + 2 × 1.25rem de marge intérieure */
+main,
+.pied {
+  max-width: 66.5rem;
+  margin: 0 auto;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  display: block;
+  padding: 0.4rem 0;
+  color: inherit;
+}
+
+/* Mobile d'abord : photo puis texte, en une seule colonne */
+.presentation {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+}
+
+.presentation img {
+  display: block;
+  width: 8rem;
+  height: auto;
+}
+
+.presentation h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.5rem);
+  line-height: 1;
+}
+
+.accroche {
+  font-size: 1.3rem;
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+/* ---------- Rubriques du CV ---------- */
+main {
+  padding: 0 1.25rem;
+}
+
+.rubrique {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--ligne);
+}
+
+.rubrique h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.rubrique h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.rubrique article p {
+  margin: 0.25rem 0 0;
+}
+
+.rubrique-contenu {
+  display: grid;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Compétences ---------- */
+.liste-competences {
+  list-style: none;
+}
+
+.liste-competences p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.4rem;
+}
+
+.jauge {
+  height: 0.9rem;
+  border-radius: 0.45rem;
+  background-color: var(--ligne);
+}
+
+.jauge-remplie {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--accent);
+  transition: width 1s ease-out;
+}
+
+.niveau-20 { width: 20%; }
+.niveau-40 { width: 40%; }
+.niveau-60 { width: 60%; }
+.niveau-80 { width: 80%; }
+.niveau-100 { width: 100%; }
+
+/* Ajoutée puis retirée par JavaScript pour animer la jauge depuis zéro */
+.jauge-remplie.en-attente {
+  width: 0;
+}
+
+/* ---------- Projets ---------- */
+.grille-projets {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+/* ---------- Formulaire ---------- */
+.champ label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: bold;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 2px solid var(--texte-doux);
+  border-radius: 0.3rem;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+.champ .invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  margin: 0.35rem 0 0;
+  color: var(--erreur);
+}
+
+.confirmation {
+  margin: 0;
+  color: var(--succes);
+  font-weight: bold;
+}
+
+/* Les paragraphes vides ne prennent pas de place */
+.erreur:empty,
+.confirmation:empty {
+  display: none;
+}
+
+#formulaire-contact {
+  gap: 1.25rem;
+}
+
+#formulaire-contact button {
+  justify-self: start;
+}
+
+/* ---------- Pied de page et bouton « Retour en haut » ---------- */
+.pied {
+  padding: 2rem 1.25rem 6rem;
+}
+
+.bouton-haut {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+}
+
+/* ---------- Tablette et ordinateur ---------- */
+@media (min-width: 48rem) {
+  .presentation {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .presentation img {
+    width: 10rem;
+  }
+
+  /* Titre à gauche, contenu à droite */
+  .rubrique {
+    display: grid;
+    grid-template-columns: 1fr 2.5fr;
+    gap: 2rem;
+  }
+}
+
+/* Respecte le réglage « réduire les animations » du système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .jauge-remplie {
+    transition: none;
+  }
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460">
+  <path d="M0 40h400v420H0z" fill="#fff"/>
+  <path d="M0 28h400v16H0z" fill="#dcebf8"/>
+  <!-- encadrement en pierre -->
+  <path d="M74 460V210a106 106 0 0 1 212 0v250z" fill="#f0c98a"/>
+  <path d="M74 460V210a106 106 0 0 1 212 0v250" fill="none" stroke="#d9a75c" stroke-width="3"/>
+  <!-- porte -->
+  <path d="M92 460V212a88 88 0 0 1 176 0v248z" fill="#2b6fd0"/>
+  <path d="M180 124v336" stroke="#12305f" stroke-width="4"/>
+  <!-- clous : pointillés ronds -->
+  <g fill="none" stroke="#12305f" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 15">
+    <path d="M106 446V214a74 74 0 0 1 64-73v305"/>
+    <path d="M254 446V214a74 74 0 0 0-64-73v305"/>
+    <path d="M110 250h56M110 350h56M194 250h56M194 350h56"/>
+    <path d="M138 272a28 28 0 1 1-.1 0M222 272a28 28 0 1 1-.1 0"/>
+    <path d="M138 376l22 26-22 26-22-26zM222 376l22 26-22 26-22-26z"/>
+  </g>
+  <g fill="none" stroke="#ffd83d" stroke-width="5">
+    <circle cx="164" cy="334" r="9"/>
+    <circle cx="196" cy="334" r="9"/>
+  </g>
+  <!-- citronnier en pot -->
+  <path d="M338 400V230" stroke="#7a4f2b" stroke-width="9"/>
+  <path d="M302 396h72l-10 64h-52z" fill="#1d4e9e"/>
+  <path d="M298 388h80v14h-80z" fill="#12305f"/>
+  <g fill="#2f6b3f">
+    <circle cx="338" cy="180" r="44"/>
+    <circle cx="308" cy="222" r="36"/>
+    <circle cx="360" cy="224" r="34"/>
+    <circle cx="338" cy="242" r="36"/>
+  </g>
+  <g fill="#ffd83d">
+    <ellipse cx="322" cy="172" rx="10" ry="13"/>
+    <ellipse cx="358" cy="196" rx="10" ry="13"/>
+    <ellipse cx="302" cy="226" rx="10" ry="13"/>
+    <ellipse cx="338" cy="240" rx="10" ry="13"/>
+    <ellipse cx="372" cy="236" rx="10" ry="13"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convertisseur de longueurs, de masses et de températures.">
+  <title>Convertisseur d'unités</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="../images/regle.svg" alt="" width="160" height="160">
+    <h1>Convertisseur d'unités</h1>
+  </header>
+
+  <main>
+    <form id="convertisseur" novalidate>
+      <fieldset class="categories">
+        <legend>Que voulez-vous convertir ?</legend>
+        <input type="radio" name="categorie" id="longueur" value="longueur" checked>
+        <label for="longueur">Longueur</label>
+        <input type="radio" name="categorie" id="masse" value="masse">
+        <label for="masse">Masse</label>
+        <input type="radio" name="categorie" id="temperature" value="temperature">
+        <label for="temperature">Température</label>
+      </fieldset>
+
+      <div class="champ">
+        <label for="valeur">Valeur à convertir</label>
+        <!-- type="text" pour pouvoir détecter et expliquer une saisie non numérique -->
+        <input type="text" id="valeur" inputmode="decimal" autocomplete="off" value="1" aria-describedby="erreur-valeur">
+        <p id="erreur-valeur" class="erreur" role="alert"></p>
+      </div>
+
+      <div class="unites">
+        <div class="champ">
+          <label for="unite-depart">De</label>
+          <!-- Les <option> sont créées par JavaScript selon la catégorie -->
+          <select id="unite-depart"></select>
+        </div>
+        <button type="button" id="bouton-inverser">Inverser</button>
+        <div class="champ">
+          <label for="unite-arrivee">Vers</label>
+          <select id="unite-arrivee"></select>
+        </div>
+      </div>
+
+      <output id="resultat" class="resultat" for="valeur unite-depart unite-arrivee"></output>
+    </form>
+  </main>
+
+  <footer>
+    <p><a href="../index.html">Retour à mes projets</a></p>
+  </footer>
+</body>
+</html>

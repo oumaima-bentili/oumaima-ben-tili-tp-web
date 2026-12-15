@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV et portfolio de Oumaima Ben Tili, étudiante en Business Intelligence à l'ESEN.">
+  <title>Oumaima Ben Tili – CV et portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer : le script s'exécute quand tout le HTML est chargé -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="entete" id="haut">
+    <nav class="navigation" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" id="bouton-theme" class="bouton-theme">Mode sombre</button>
+    </nav>
+
+    <div class="presentation">
+      <img src="images/photo.svg" alt="Oumaima Ben Tili" width="220" height="260">
+      <div>
+        <h1>Oumaima Ben Tili</h1>
+        <p class="accroche">Étudiante en Business Intelligence à l'ESEN La Manouba</p>
+        <p>J'apprends à transformer des données en informations utiles pour décider. Ce site présente mon parcours et mes premiers projets web.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="formation" class="rubrique">
+      <h2>Formation</h2>
+      <div class="rubrique-contenu">
+        <article>
+          <h3>Business Intelligence (BI)</h3>
+          <p>École Supérieure de l'Économie Numérique (ESEN), La Manouba</p>
+        </article>
+        <article>
+          <h3>Baccalauréat, section Sciences de l'informatique</h3>
+          <p>La Manouba</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiences" class="rubrique">
+      <h2>Expériences et stages</h2>
+      <div class="rubrique-contenu">
+        <article>
+          <h3>Stage d'été</h3>
+        </article>
+      </div>
+    </section>
+
+    <section id="competences" class="rubrique">
+      <h2>Compétences</h2>
+      <ul class="rubrique-contenu liste-competences">
+        <li>
+          <p><strong>HTML</strong> <span>Bon niveau</span></p>
+          <div class="jauge"><div class="jauge-remplie niveau-80"></div></div>
+        </li>
+        <li>
+          <p><strong>CSS</strong> <span>En apprentissage</span></p>
+          <div class="jauge"><div class="jauge-remplie niveau-40"></div></div>
+        </li>
+        <li>
+          <p><strong>JavaScript</strong> <span>En apprentissage</span></p>
+          <div class="jauge"><div class="jauge-remplie niveau-40"></div></div>
+        </li>
+        <li>
+          <p><strong>Git et GitHub</strong> <span>En apprentissage</span></p>
+          <div class="jauge"><div class="jauge-remplie niveau-40"></div></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projets" class="rubrique">
+      <h2>Projets</h2>
+      <div class="rubrique-contenu grille-projets">
+        <article>
+          <h3><a href="../restaurant/index.html">Le Citronnier Bleu</a></h3>
+          <p>Site vitrine d'un restaurant imaginaire, avec menu mobile et réservation.</p>
+        </article>
+        <article>
+          <h3><a href="../todo-list/index.html">To-Do List</a></h3>
+          <p>Gestion de tâches, conservées dans le navigateur.</p>
+        </article>
+        <article>
+          <h3><a href="../convertisseur/index.html">Convertisseur</a></h3>
+          <p>Conversion de longueurs, de masses et de températures.</p>
+        </article>
+        <article>
+          <h3><a href="../pierre-feuille-ciseaux/index.html">Pierre-Feuille-Ciseaux</a></h3>
+          <p>Jeu contre l'ordinateur en cinq points.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="rubrique">
+      <h2>Contact</h2>
+      <!-- novalidate : on désactive les messages du navigateur pour afficher les nôtres -->
+      <form id="formulaire-contact" class="rubrique-contenu" novalidate>
+        <div class="champ">
+          <label for="nom">Votre nom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" aria-describedby="erreur-nom">
+          <p class="erreur" id="erreur-nom"></p>
+        </div>
+        <div class="champ">
+          <label for="email">Votre adresse e-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" aria-describedby="erreur-email">
+          <p class="erreur" id="erreur-email"></p>
+        </div>
+        <div class="champ">
+          <label for="message">Votre message</label>
+          <textarea id="message" name="message" rows="5" aria-describedby="erreur-message"></textarea>
+          <p class="erreur" id="erreur-message"></p>
+        </div>
+        <button type="submit">Vérifier et envoyer</button>
+        <p id="confirmation" class="confirmation" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Oumaima Ben Tili, 2026. <a href="../index.html">Tous mes projets</a></p>
+  </footer>
+
+  <button type="button" id="bouton-haut" class="bouton-haut" hidden>Retour en haut</button>
+</body>
+</html>

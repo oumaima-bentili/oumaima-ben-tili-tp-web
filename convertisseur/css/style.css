@@ -1,0 +1,184 @@
+/* Idée visuelle : le résultat se lit sur une règle graduée jaune */
+:root {
+  --fond: #e9edf2;
+  --texte: #22303f;
+  --regle: #ffc629;
+  --bois: #8a5a00;
+  --bord: #66788a;
+  --erreur: #a5231b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  font-family: "Century Gothic", "Avenir Next", Futura, sans-serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+header img {
+  flex: none;
+  width: clamp(4rem, 18vw, 7rem);
+  height: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 7vw, 3.2rem);
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bois);
+  outline-offset: 2px;
+}
+
+#convertisseur {
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* ---------- Catégories : boutons radio présentés comme des onglets ---------- */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.categories legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: bold;
+}
+
+/* Le bouton rond est invisible mais reste utilisable au clavier */
+.categories input {
+  position: absolute;
+  opacity: 0;
+}
+
+.categories label {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--texte);
+  cursor: pointer;
+}
+
+.categories input:checked + label {
+  color: #ffffff;
+  background-color: var(--texte);
+}
+
+.categories input:focus-visible + label {
+  outline: 3px solid var(--bois);
+  outline-offset: 2px;
+}
+
+/* ---------- Champs ---------- */
+.champ label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: bold;
+}
+
+.champ input,
+.champ select {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--bord);
+  border-radius: 0;
+  background-color: #ffffff;
+}
+
+.champ input {
+  font-size: 1.5rem;
+}
+
+.champ input.invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  margin: 0.4rem 0 0;
+  color: var(--erreur);
+}
+
+.erreur:empty {
+  display: none;
+}
+
+.unites {
+  display: grid;
+  gap: 1rem;
+}
+
+#bouton-inverser {
+  justify-self: start;
+  min-height: 3.2rem;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--texte);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+#bouton-inverser:hover {
+  background-color: #ffffff;
+}
+
+/* ---------- Résultat : la règle graduée ---------- */
+.resultat {
+  display: flex;
+  align-items: flex-end;
+  min-height: 9rem;
+  padding: 3.5rem 1.25rem 1.25rem;
+  font-size: clamp(1.3rem, 5vw, 2.1rem);
+  font-weight: bold;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  background-color: var(--regle);
+  /* Deux séries de traits : une grande graduation tous les 5 petits traits */
+  background-image:
+    repeating-linear-gradient(to right, var(--texte) 0 2px, transparent 2px 60px),
+    repeating-linear-gradient(to right, var(--texte) 0 1px, transparent 1px 12px);
+  background-repeat: no-repeat;
+  background-size: 100% 2rem, 100% 1rem;
+}
+
+footer {
+  margin-top: 2.5rem;
+}
+
+/* ---------- Tablette et ordinateur : unités sur une ligne ---------- */
+@media (min-width: 40rem) {
+  .unites {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+  }
+}

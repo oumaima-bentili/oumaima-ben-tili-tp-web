@@ -1,0 +1,384 @@
+/* ---------- Couleurs : porte bleue, mur blanc, citron, feuillage ---------- */
+:root {
+  --bleu: #1d4e9e;
+  --bleu-nuit: #12305f;
+  --mur: #ffffff;
+  --ciel: #dcebf8;
+  --citron: #ffd83d;
+  --feuille: #2f6b3f;
+  --erreur: #a3201a;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* évite que la barre fixe cache les titres */
+}
+
+body {
+  margin: 0;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--bleu-nuit);
+  background-color: var(--mur);
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  line-height: 1.15;
+}
+
+h2 {
+  margin: 0 0 1.5rem;
+  font-size: 2.3rem;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--feuille);
+  outline-offset: 3px;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 2rem;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--bleu-nuit);
+  background-color: var(--citron);
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background-color: #ffe576;
+}
+
+/* ---------- Barre de navigation (mobile d'abord) ---------- */
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.25rem;
+  background-color: var(--mur);
+  border-bottom: 3px solid var(--bleu);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--bleu);
+}
+
+.bouton-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0.6rem;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.trait {
+  height: 3px;
+  background-color: var(--bleu);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+/* Menu ouvert : les trois traits forment une croix */
+.bouton-menu[aria-expanded="true"] .trait:nth-child(1) {
+  transform: translateY(0.54rem) rotate(45deg);
+}
+
+.bouton-menu[aria-expanded="true"] .trait:nth-child(2) {
+  opacity: 0;
+}
+
+.bouton-menu[aria-expanded="true"] .trait:nth-child(3) {
+  transform: translateY(-0.54rem) rotate(-45deg);
+}
+
+.menu {
+  display: none; /* caché sur mobile tant que la classe « ouvert » est absente */
+  width: 100%;
+}
+
+.menu.ouvert {
+  display: block;
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.7rem 0;
+  text-decoration: none;
+  color: var(--bleu-nuit);
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--citron);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Accueil ---------- */
+.accueil {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 1.25rem 0;
+  color: #ffffff;
+  background-color: var(--bleu);
+}
+
+.accueil h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+}
+
+.accueil p {
+  max-width: 30rem;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1.25rem;
+}
+
+.accueil img {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+/* ---------- Carte des plats ---------- */
+.carte,
+.a-propos,
+.reservation {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+}
+
+.grille-plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 2.5rem 2rem;
+}
+
+/* Le prix est placé à droite du titre grâce à la grille */
+.plat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  column-gap: 1rem;
+  overflow: hidden;
+}
+
+.plat img {
+  grid-column: 1 / -1;
+  width: 100%;
+  border-radius: 10rem 10rem 0 0; /* forme d'arche, comme la porte */
+  transition: transform 0.3s ease;
+}
+
+.plat:hover img {
+  transform: scale(1.04);
+}
+
+.plat h3 {
+  margin: 1rem 0 0;
+  font-size: 1.4rem;
+  transition: color 0.3s ease;
+}
+
+.plat:hover h3 {
+  color: var(--bleu);
+}
+
+.plat p {
+  grid-column: 1 / -1;
+  margin: 0.3rem 0 0;
+}
+
+.plat .prix {
+  grid-row: 2;
+  grid-column: 2;
+  margin: 1rem 0 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--feuille);
+}
+
+/* ---------- À propos ---------- */
+.a-propos p {
+  max-width: 38rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- Réservation ---------- */
+.reservation {
+  max-width: 69.5rem; /* aligné sur les cartes de plats */
+  margin-bottom: 4rem;
+  background-color: var(--ciel);
+}
+
+#formulaire-reservation {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.champ label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.champ input {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--bleu);
+  border-radius: 0.4rem;
+  font: inherit;
+  color: inherit;
+  background-color: #ffffff;
+}
+
+.champ .invalide {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  margin: 0.3rem 0 0;
+  color: var(--erreur);
+}
+
+.confirmation {
+  margin: 0;
+  font-weight: bold;
+  color: var(--feuille);
+}
+
+.erreur:empty,
+.confirmation:empty {
+  display: none;
+}
+
+#formulaire-reservation .bouton {
+  justify-self: start;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem 1.25rem;
+  color: #ffffff;
+  background-color: var(--bleu-nuit);
+}
+
+.pied h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+.pied p {
+  margin: 0;
+}
+
+.pied address {
+  font-style: normal;
+}
+
+.pied a {
+  color: var(--citron);
+}
+
+/* ---------- Tablette et ordinateur ---------- */
+@media (min-width: 48rem) {
+  .barre {
+    padding: 0.6rem 2.5rem;
+  }
+
+  .bouton-menu {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+    width: auto;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 2rem;
+    padding: 0;
+  }
+
+  .accueil {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    padding: 3rem 2.5rem 0;
+  }
+
+  .accueil img {
+    align-self: end;
+  }
+
+  .reservation {
+    padding: 4rem 2.5rem;
+  }
+
+  #formulaire-reservation {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  #formulaire-reservation .confirmation {
+    grid-column: 1 / -1;
+  }
+
+  .pied {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 3rem 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .plat img,
+  .plat h3,
+  .trait {
+    transition: none;
+  }
+}
