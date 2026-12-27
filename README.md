@@ -12,4 +12,4 @@ Mini-projets en HTML, CSS et JavaScript, sans framework ni bibliothèque (ESEN L
 
 Site en ligne : https://oumaima-bentili.github.io/oumaima-ben-tili-tp-web/
 
-Les images sont des dessins SVG originaux.
+
