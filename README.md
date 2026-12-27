@@ -10,6 +10,6 @@ Mini-projets en HTML, CSS et JavaScript, sans framework ni bibliothèque (ESEN L
 | `convertisseur/` | Longueur, masse et température |
 | `pierre-feuille-ciseaux/` | Jeu contre l'ordinateur en 5 points, avec historique |
 
-Site en ligne :https://github.com/oumaima-bentili/oumaima-ben-tili-tp-web
+Site en ligne : https://oumaima-bentili.github.io/oumaima-ben-tili-tp-web/
 
 Les images sont des dessins SVG originaux.
